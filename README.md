@@ -71,9 +71,26 @@ API_MODEL=gpt-4o-mini
 OPENAI_API_KEY=sk-...
 DEEPSEEK_API_KEY=sk-...
 HUGGINGFACE_API_KEY=hf_...
-API_URL=localhost:11434/api/chat # optional
+# API_URL=https://api.openai.com/v1 # opcional para o provedor openai
 DATABASE_URL=sqlite:///chatbot.db
 ```
+
+#### Usar um modelo local pelo Ollama
+
+Com o Ollama em execução na mesma máquina, consulte `ollama list` e copie o nome
+completo de um modelo instalado localmente. Por exemplo, se a lista incluir
+`deepseek-r1:1.5b`, use apenas estas duas variáveis para o chat no `.env`:
+
+```bash
+CHAT_PROVIDER=ollama
+API_MODEL=deepseek-r1:1.5b
+```
+
+Reinicie o Flask depois de trocar o modelo. O teste com cURL da seção seguinte
+continua igual. A aplicação envia a mensagem à [API de chat do Ollama](https://docs.ollama.com/api/chat)
+em `http://127.0.0.1:11434/api/chat`, sem usar `API_URL` nem chaves de outros
+provedores. Para trabalhar sem acesso à internet, escolha um modelo local,
+evitando os modelos de nuvem do Ollama.
 
 ### 5. Configurar o banco de dados
 ```bash
